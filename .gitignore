@@ -1,0 +1,48 @@
+# dependencies
+node_modules
+.pnp
+.pnp.*
+
+# build output
+.next/
+out/
+build/
+coverage/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# extension build output
+.output/
+.wxt/
+
+# test output
+test-results/
+playwright-report/
+
+# xcode user state
+xcuserdata/
+DerivedData/
+*.xcuserstate
+
+# editors
+.idea/
+.vscode/
+
+# misc
+.DS_Store
+*.pem
+*.p8
+*.p12
+*.key
+*.crx
+*.mobileprovision
+npm-debug.log*
+.pnpm-debug.log*
+
+# env files
+.env*
+
+
+
+dist/

@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "promise"],
+  "categories": {
+    "correctness": "error"
+  },
+  "ignorePatterns": [
+    "**/.next/**",
+    "**/node_modules/**",
+    "**/next-env.d.ts",
+    "**/.output/**",
+    "**/.wxt/**",
+    "**/dist/**"
+  ],
+  "rules": {
+    "no-unused-vars": "off"
+  }
+}

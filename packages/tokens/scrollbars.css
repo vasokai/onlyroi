@@ -1,0 +1,51 @@
+/* One scrollbar for every scroller: thin, in the accent, out of sight until the pointer or focus is on it. */
+@layer base {
+  /* Each element holds its own thumb colour: hovering restyles the element itself, and only that makes Chrome
+     redraw its bar. A :hover on the thumb's own selector is left unpainted on nested scrollers. */
+  * {
+    --scrollbar-thumb: transparent;
+  }
+  :hover,
+  :focus-within {
+    --scrollbar-thumb: var(--roi-scroll-thumb);
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  /* Kept clear of rounded corners at either end. */
+  ::-webkit-scrollbar-track {
+    margin: 10px;
+  }
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+  ::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--scrollbar-thumb);
+  }
+  ::-webkit-scrollbar-thumb:hover,
+  ::-webkit-scrollbar-thumb:active {
+    background: var(--roi-accent);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) transparent;
+    }
+  }
+}
+
+/* For a row moved by swipe or snap, where a bar would only get in the way. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

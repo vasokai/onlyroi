@@ -1,0 +1,98 @@
+/* The halo around a profile picture, in the finish of the return score's tier. */
+.avatar-frame {
+  position: relative;
+  padding: 10px;
+}
+.avatar-frame::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 9999px;
+  box-shadow: 0 0 18px var(--frame-glow);
+}
+/* Turned by transform, so the spin stays on the compositor and never repaints. */
+.avatar-frame-ring {
+  position: absolute;
+  border-radius: 9999px;
+  background: conic-gradient(var(--frame-colors));
+  animation: frame-turn 9s linear infinite;
+  will-change: transform;
+}
+.avatar-frame-ring[data-ring='outer'] {
+  inset: 0;
+  opacity: 0.55;
+  mask: radial-gradient(circle, transparent calc(50% - 1.5px), #000 calc(50% - 1px));
+}
+.avatar-frame-ring[data-ring='inner'] {
+  inset: 7px;
+}
+.avatar-frame > :last-child {
+  position: relative;
+  border-radius: 9999px;
+  box-shadow: 0 0 0 2px var(--color-ground);
+}
+@keyframes frame-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar-frame-ring {
+    animation: none;
+  }
+}
+
+.avatar-frame[data-finish='plain'] {
+  --frame-colors: #3a3a42, #5c5c66, #3a3a42;
+  --frame-glow: transparent;
+}
+.avatar-frame[data-finish='bronze'] {
+  --frame-colors: #ffd9b0, #a8612a, #e0a26a, #5a2f0d, #ffd9b0;
+  --frame-glow: rgb(168 97 42 / 0.4);
+}
+.avatar-frame[data-finish='frost'] {
+  --frame-colors:
+    rgb(255 255 255 / 0.82), rgb(207 232 255 / 0.33), rgb(255 255 255 / 0.19), rgb(223 241 255 / 0.67),
+    rgb(255 255 255 / 0.82);
+  --frame-glow: rgb(207 232 255 / 0.3);
+}
+.avatar-frame[data-finish='platinum'] {
+  --frame-colors: #ffffff, #8d94a3, #d9dde6, #5b6170, #ffffff;
+  --frame-glow: rgb(141 148 163 / 0.4);
+}
+.avatar-frame[data-finish='molten-gold'] {
+  --frame-colors: #fff6c8, #ffd24a, #b97a0c, #ffe48a, #a86a06, #fff6c8;
+  --frame-glow: rgb(255 210 74 / 0.4);
+}
+.avatar-frame[data-finish='gold-glitter'] {
+  --frame-colors: #fff8d6, #e0a325, #ffd86a, #8a5608, #fff0b8;
+  --frame-glow: rgb(224 163 37 / 0.4);
+}
+.avatar-frame[data-finish='holo'] {
+  --frame-colors: #3fffb0, #2ce0ff, #e6fff4, #00aa33, #3fffb0;
+  --frame-glow: rgb(44 224 255 / 0.4);
+}
+.avatar-frame[data-finish='emerald'] {
+  --frame-colors: #c8ffe4, #058a52, #2ee89a, #01401f, #c8ffe4;
+  --frame-glow: rgb(5 138 82 / 0.4);
+}
+.avatar-frame[data-finish='champion'] {
+  --frame-colors: #ffd86a, #ff4f8b, #ffb347, #fff35c, #3dff8f, #2fd2ff, #8a5bff, #ffd86a;
+  --frame-glow: rgb(255 79 139 / 0.4);
+}
+.avatar-frame[data-finish='diamond'] {
+  --frame-colors: #ffffff, #9fd6ff, #ffc8f0, #c6ffe6, #fff6b8, #b4a8ff, #ffffff;
+  --frame-glow: rgb(159 214 255 / 0.4);
+}
+.avatar-frame[data-finish='plasma'] {
+  --frame-colors: #ffffff, #2ce0ff, #0a8fff, #b8f6ff, #ffffff;
+  --frame-glow: rgb(44 224 255 / 0.4);
+}
+.avatar-frame[data-finish='prism'] {
+  --frame-colors: #ff4f8b, #ffb347, #fff35c, #3dff8f, #2fd2ff, #8a5bff, #ff4f8b;
+  --frame-glow: rgb(255 179 71 / 0.4);
+}
+.avatar-frame[data-finish='crystal'] {
+  --frame-colors: #ffffff, #8fd3f5, #ff4f8b, #fff35c, #2fd2ff, #ffffff;
+  --frame-glow: rgb(143 211 245 / 0.4);
+}

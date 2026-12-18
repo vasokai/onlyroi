@@ -1,0 +1,26 @@
+{
+  "name": "@onlyroi/importers",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./firms": "./src/firms/metas.ts",
+    "./collectors": "./src/firms/collectors.ts",
+    "./translators": "./src/firms/translators.ts",
+    "./runtime": "./src/runtime/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@onlyroi/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@onlyroi/config": "workspace:*",
+    "typescript": "^5",
+    "vitest": "5.1.2"
+  }
+}

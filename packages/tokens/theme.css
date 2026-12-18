@@ -1,0 +1,61 @@
+/* One dark theme, shared by the site and the extension. */
+:root {
+  --roi-ground: #030303;
+  --roi-surface: #0b0d0c;
+  --roi-panel: #0d0d10;
+  --roi-shell: #1d1d22;
+  --roi-ink: #f5f5f5;
+  --roi-ink-medium: #d4d4d4;
+  --roi-ink-muted: #8a8a93;
+  --roi-ink-dim: #5c5c63;
+  --roi-line: rgb(255 255 255 / 0.06);
+  --roi-line-strong: rgb(255 255 255 / 0.1);
+  --roi-accent: #07e88a;
+  --roi-accent-hover: #31f7a3;
+  --roi-accent-deep: #00bb6c;
+  --roi-accent-soft: rgb(7 232 138 / 0.08);
+  --roi-on-accent: #030303;
+  --roi-gain: #07e88a;
+  --roi-loss: #ff6b6b;
+  --roi-gain-soft: rgb(7 232 138 / 0.1);
+  --roi-loss-soft: rgb(255 107 107 / 0.12);
+  --roi-series: #6aa9dc;
+  --roi-scroll-thumb: rgb(7 232 138 / 0.45);
+  /* Something is waiting on the user. Used for nothing else. */
+  --roi-warn: #f5b942;
+  --roi-warn-soft: rgb(245 185 66 / 0.12);
+}
+
+@theme inline {
+  --color-ground: var(--roi-ground);
+  --color-surface: var(--roi-surface);
+  --color-panel: var(--roi-panel);
+  --color-shell: var(--roi-shell);
+  --color-ink: var(--roi-ink);
+  --color-ink-medium: var(--roi-ink-medium);
+  --color-ink-muted: var(--roi-ink-muted);
+  --color-ink-dim: var(--roi-ink-dim);
+  --color-line: var(--roi-line);
+  --color-line-strong: var(--roi-line-strong);
+  --color-accent: var(--roi-accent);
+  --color-accent-hover: var(--roi-accent-hover);
+  --color-accent-deep: var(--roi-accent-deep);
+  --color-accent-soft: var(--roi-accent-soft);
+  --color-on-accent: var(--roi-on-accent);
+  --color-gain: var(--roi-gain);
+  --color-loss: var(--roi-loss);
+  --color-gain-soft: var(--roi-gain-soft);
+  --color-loss-soft: var(--roi-loss-soft);
+  --color-series: var(--roi-series);
+  --color-warn: var(--roi-warn);
+  --color-warn-soft: var(--roi-warn-soft);
+}
+
+@theme {
+  /* The dashboard card's own widths: the screen's sm and lg, less the 7.5rem of nav and margin beside it. */
+  --container-card-sm: 32rem;
+  --container-card-lg: 56rem;
+  --shadow-cta:
+    0 2px 2px -1px rgb(0 0 0 / 0.14), 0 7px 7px -2.5px rgb(0 0 0 / 0.13), 0 30px 30px -4px rgb(0 0 0 / 0.05);
+  --shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}

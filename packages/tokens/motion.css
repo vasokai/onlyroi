@@ -1,0 +1,119 @@
+/* One moving highlight, four surfaces: an empty track, the filled part of a bar, text, and a page still loading. */
+@utility shimmer-track {
+  background: linear-gradient(
+    90deg,
+    rgb(255 255 255 / 0.06) 25%,
+    rgb(255 255 255 / 0.2) 50%,
+    rgb(255 255 255 / 0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility shimmer-fill {
+  background: linear-gradient(90deg, var(--roi-accent) 25%, var(--roi-accent-hover) 50%, var(--roi-accent) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Fainter than the track: a whole page of these moves at once. */
+@utility shimmer-bone {
+  background: linear-gradient(
+    90deg,
+    rgb(255 255 255 / 0.045) 30%,
+    rgb(255 255 255 / 0.11) 50%,
+    rgb(255 255 255 / 0.045) 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility shimmer-text {
+  background: linear-gradient(90deg, var(--roi-ink-muted) 25%, var(--roi-ink) 50%, var(--roi-ink-muted) 75%);
+  background-size: 200% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 1.4s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    color: var(--roi-ink-medium);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* A row of five equal copies slides by one of them, so it loops without a seam. */
+@utility firm-drift {
+  animation: firm-drift 48s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes firm-drift {
+  to {
+    transform: translateX(-20%);
+  }
+}
+
+/* One thing carried along a track, from its start to its end, fading in and out at either end. The track is a
+   size container, so the distance is the track's own length whatever it measures. */
+@utility flow-across {
+  animation: flow-across 2.8s ease-in-out infinite both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility flow-down {
+  animation: flow-down 2.8s ease-in-out infinite both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes flow-across {
+  from {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  14%,
+  82% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(calc(100cqw - 100%));
+    opacity: 0;
+  }
+}
+
+@keyframes flow-down {
+  from {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  14%,
+  82% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(calc(100cqh - 100%));
+    opacity: 0;
+  }
+}

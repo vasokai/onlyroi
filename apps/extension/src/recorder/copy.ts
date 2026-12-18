@@ -1,0 +1,55 @@
+export const RECORDER_COPY = {
+  title: 'Help add a prop firm',
+  lead: 'Record what your firm\u2019s dashboard loads, so an importer can be written for it. Your login session, cookies and passwords are never recorded. Names, emails and account numbers are replaced wherever they are recognised, and you read the whole file before you save it.',
+  steps: {
+    label: (step: number) => `Step ${step}`,
+    choose: {
+      title: 'Choose your firm’s tab',
+      body: 'Open your firm’s dashboard in another tab and sign in as you always do. If it has a separate trading terminal, open that too.',
+      none: 'No other tab is open yet. Open your firm’s dashboard, then come back.',
+      refresh: 'Look again',
+      record: 'Record this tab',
+      recording: 'Recording',
+      refused: 'The browser did not allow that site to be read, so it is not being recorded.',
+    },
+    browse: {
+      title: 'Open every page with your results',
+      body: 'In the firm’s tab, open each of these. A tick appears here as each one is seen.',
+      reloaded: 'The tab was reloaded so that nothing is missed.',
+    },
+    finish: { title: 'Finish and look it over', stop: 'Stop recording', nothing: 'Nothing has been recorded yet.' },
+  },
+  checklist: {
+    label: 'What has been seen',
+    requests: (count: number) => (count === 1 ? '1 thing loaded' : `${count} things loaded`),
+    accounts: 'Your accounts or challenges',
+    purchases: 'What you paid: purchases or billing',
+    trades: 'Trade history, for at least one account',
+    payouts: 'Payouts',
+    secondPage: 'A second page of a long list',
+    seen: 'Seen',
+    waiting: 'Not yet',
+  },
+  review: {
+    title: 'Look it over before you send it',
+    lead: 'This is the whole file, so read it before you send it. Account numbers and ids are swapped for made-up ones, and names, emails and anything that could sign in as you are taken out wherever they are recognised. If something about you is still in it, do not send it, and tell us on Discord.',
+    keptTitle: 'Words left readable',
+    keptLead:
+      'These are statuses, symbols and plan names, which the importer is written from. If any of them is about you, hide it.',
+    keptNone: 'No words were left readable.',
+    hide: (value: string) => `Hide “${value}”`,
+    show: (value: string) => `Show “${value}”`,
+    times: (count: number) => `×${count}`,
+    fileLabel: 'The file',
+    save: 'Save the file',
+    saved: 'Saved. Post the file in the Only ROI Discord, and say which firm it is.',
+    again: 'Record again',
+    size: (requests: number, sites: number) =>
+      `${requests} ${requests === 1 ? 'request' : 'requests'} from ${sites} ${sites === 1 ? 'site' : 'sites'}`,
+  },
+  crashed: {
+    title: 'Something went wrong',
+    body: 'This page stopped working. Nothing was saved or sent. Reloading usually fixes it.',
+    reload: 'Reload',
+  },
+} as const;

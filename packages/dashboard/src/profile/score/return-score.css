@@ -1,0 +1,326 @@
+/* The return score: the same text stacked five times, each layer painting one part of the finish. */
+@property --score-mx {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+@property --score-my {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+@property --score-shine {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.55;
+}
+@property --score-flow {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+
+.return-score {
+  --score-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 14 -9.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  display: inline-flex;
+  align-items: flex-end;
+  font-family: var(--font-score);
+  /* One sweep, then still: a running drift repaints every layer each frame. */
+  animation: score-drift 7s ease-in-out both;
+}
+.return-score[data-active] {
+  --score-shine: 1;
+  animation: none;
+}
+
+.return-score-stack {
+  position: relative;
+  display: block;
+  filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.6)) drop-shadow(0 0 18px var(--score-glow, transparent));
+}
+.return-score-stack[data-part='x'] {
+  --score-glyph: calc(var(--score-size, 44px) * 0.62);
+  /* Tucks the X under the last digit, which is raised above it. */
+  margin-left: calc(var(--score-size, 44px) * -0.2);
+  margin-bottom: 0.08em;
+}
+.return-score-stack[data-part='number'] {
+  --score-glyph: var(--score-size, 44px);
+  z-index: 1;
+}
+
+.return-score-layer {
+  display: block;
+  padding: 0.06em 0.18em 0.12em 0.1em;
+  font-size: var(--score-glyph);
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.return-score-layer + .return-score-layer {
+  position: absolute;
+  inset: 0;
+}
+.return-score-layer[data-layer='depth'] {
+  color: var(--score-depth-color, var(--score-edge));
+  text-shadow: var(
+    --score-depth-shadow,
+    0.02em 0.02em 0 var(--score-edge),
+    0.045em 0.045em 0 var(--score-edge),
+    0.07em 0.07em 0 var(--score-edge),
+    0.09em 0.09em 0 var(--score-edge-dark),
+    0.11em 0.11em 0 var(--score-edge-dark)
+  );
+}
+.return-score-layer:not([data-layer='depth']) {
+  color: transparent;
+  background-clip: text;
+}
+.return-score-layer[data-layer='face'] {
+  background-image: var(--score-face);
+  background-size: var(--score-face-size, 100% 100%);
+  background-position: var(--score-face-pos, 0 0);
+  -webkit-text-stroke: var(--score-stroke, 1px rgb(255 255 255 / 0.25));
+}
+.return-score-layer[data-layer='foil'] {
+  background-image: var(--score-foil, none);
+  background-size: var(--score-foil-size, 300% 300%);
+  background-position: var(--score-mx) var(--score-my);
+  mix-blend-mode: var(--score-foil-blend, color-dodge);
+  opacity: calc(var(--score-foil-strength, 0) * (0.55 + var(--score-shine) * 0.45));
+}
+.return-score-layer[data-layer='glitter'] {
+  background-image: var(--score-noise);
+  background-size: 140px 140px;
+  background-position: calc(100% - var(--score-mx)) calc(100% - var(--score-my));
+  mix-blend-mode: color-dodge;
+  opacity: var(--score-glitter, 0);
+}
+.return-score-layer[data-layer='glare'] {
+  background-image: radial-gradient(
+    circle at var(--score-mx) var(--score-my),
+    rgb(255 255 255 / 0.95) 0,
+    rgb(255 255 255 / 0.35) 22%,
+    transparent 52%
+  );
+  mix-blend-mode: var(--score-glare-blend, overlay);
+  opacity: calc(var(--score-glare, 0.8) * (0.45 + var(--score-shine) * 0.55));
+}
+
+@keyframes score-drift {
+  0% {
+    --score-mx: 15%;
+    --score-my: 30%;
+  }
+  50% {
+    --score-mx: 55%;
+    --score-my: 70%;
+  }
+  100% {
+    --score-mx: 85%;
+    --score-my: 40%;
+  }
+}
+@keyframes score-flow {
+  to {
+    --score-flow: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .return-score,
+  .return-score .return-score-stack {
+    animation: none;
+  }
+}
+
+.return-score[data-finish='plain'] {
+  --score-face: linear-gradient(#5c5c66, #5c5c66);
+  --score-stroke: 0 transparent;
+  --score-depth-color: transparent;
+  --score-depth-shadow: none;
+  --score-glare: 0;
+}
+.return-score[data-finish='bronze'] {
+  --score-face: linear-gradient(180deg, #ffe2c2 0%, #e0a26a 36%, #a8612a 50%, #5a2f0d 57%, #cf8a4e 84%, #ffd9b0 100%);
+  --score-edge: #3d1f08;
+  --score-edge-dark: #1f0f03;
+  --score-glow: rgb(224 150 90 / 0.3);
+  --score-foil: linear-gradient(115deg, transparent 42%, rgb(255 230 200 / 0.85) 50%, transparent 58%);
+  --score-foil-size: 250% 100%;
+  --score-foil-blend: screen;
+  --score-foil-strength: 0.7;
+}
+.return-score[data-finish='frost'] {
+  --score-face: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.75) 0%,
+    rgb(220 240 255 / 0.35) 45%,
+    rgb(255 255 255 / 0.12) 60%,
+    rgb(220 240 255 / 0.4) 100%
+  );
+  --score-stroke: 1px rgb(255 255 255 / 0.65);
+  --score-depth-color: transparent;
+  --score-depth-shadow: 2px 3px 0 rgb(255 255 255 / 0.08), 0 0 22px rgb(180 220 255 / 0.25);
+  --score-foil: repeating-linear-gradient(115deg, transparent 0%, rgb(255 255 255 / 0.6) 5%, transparent 10%);
+  --score-foil-blend: screen;
+  --score-foil-strength: 0.6;
+}
+.return-score[data-finish='platinum'] {
+  --score-face: linear-gradient(180deg, #ffffff 0%, #d9dde6 35%, #8d94a3 50%, #5b6170 56%, #c4c9d4 85%, #f4f6fa 100%);
+  --score-edge: #2e323c;
+  --score-edge-dark: #181a20;
+  --score-glow: rgb(220 225 240 / 0.25);
+  --score-foil: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.35) 0 1px, transparent 1px 3px);
+  --score-foil-size: auto;
+  --score-foil-blend: overlay;
+  --score-foil-strength: 0.8;
+}
+.return-score[data-finish='molten-gold'] {
+  --score-face: linear-gradient(
+    180deg,
+    #fff6c8 0%,
+    #ffd24a 15%,
+    #b97a0c 30%,
+    #ffe48a 45%,
+    #a86a06 60%,
+    #ffd24a 75%,
+    #fff6c8 90%,
+    #ffd24a 100%
+  );
+  --score-face-size: 100% 300%;
+  --score-face-pos: 50% var(--score-flow);
+  --score-edge: #5a3604;
+  --score-edge-dark: #2e1b01;
+  --score-glow: rgb(255 190 60 / 0.55);
+  --score-glitter: 0.6;
+}
+.return-score[data-finish='gold-glitter'] {
+  --score-face: linear-gradient(180deg, #fff8d6 0%, #ffd86a 36%, #e0a325 50%, #8a5608 57%, #f6c453 82%, #fff0b8 100%);
+  --score-edge: #5a3604;
+  --score-edge-dark: #2e1b01;
+  --score-glow: rgb(255 190 60 / 0.4);
+  --score-foil: repeating-linear-gradient(
+    120deg,
+    transparent 0%,
+    rgb(255 244 200 / 0.9) 3%,
+    transparent 6%,
+    transparent 11%
+  );
+  --score-foil-strength: 0.8;
+  --score-glitter: 0.9;
+}
+.return-score[data-finish='holo'] {
+  --score-face: linear-gradient(180deg, #f2fff8 0%, #b8f0d3 40%, #2fbf7c 50%, #0f6b44 56%, #7fe0b0 100%);
+  --score-edge: #0b4a2f;
+  --score-edge-dark: #062a1b;
+  --score-glow: rgb(7 232 138 / 0.35);
+  --score-foil: repeating-linear-gradient(115deg, #0a3 0%, #3fffb0 4%, #e6fff4 7%, #2ce0ff 10%, #0a3 14%);
+  --score-foil-strength: 0.75;
+}
+.return-score[data-finish='emerald'] {
+  --score-face: linear-gradient(180deg, #c8ffe4 0%, #2ee89a 35%, #058a52 52%, #01401f 60%, #19c07a 88%, #a8ffd6 100%);
+  --score-edge: #033d24;
+  --score-edge-dark: #011d10;
+  --score-glow: rgb(7 232 138 / 0.45);
+  --score-foil: repeating-conic-gradient(
+    from 10deg at var(--score-mx) var(--score-my),
+    #e9fff4 0deg 7deg,
+    #0fbf73 7deg 15deg,
+    #8affc8 15deg 21deg,
+    #02703f 21deg 29deg
+  );
+  --score-foil-size: 100% 100%;
+  --score-foil-blend: overlay;
+  --score-foil-strength: 0.8;
+  --score-glitter: 0.5;
+}
+.return-score[data-finish='champion'] {
+  --score-face: linear-gradient(180deg, #fff8d6 0%, #ffd86a 36%, #e0a325 50%, #8a5608 57%, #f6c453 82%, #fff0b8 100%);
+  --score-edge: #5a3604;
+  --score-edge-dark: #2e1b01;
+  --score-glow: rgb(255 200 80 / 0.6);
+  --score-foil: repeating-conic-gradient(
+    from 0deg at var(--score-mx) var(--score-my),
+    #ff4f8b 0deg 20deg,
+    #ffb347 20deg 40deg,
+    #fff35c 40deg 60deg,
+    #3dff8f 60deg 80deg,
+    #2fd2ff 80deg 100deg,
+    #8a5bff 100deg 120deg
+  );
+  --score-foil-size: 100% 100%;
+  --score-foil-blend: color;
+  --score-foil-strength: 0.55;
+  --score-glitter: 1;
+}
+.return-score[data-finish='diamond'] {
+  --score-face: linear-gradient(180deg, #ffffff 0%, #dff1ff 38%, #8ec2f0 50%, #3d6ea8 57%, #c8e6ff 82%, #ffffff 100%);
+  --score-edge: #1d3557;
+  --score-edge-dark: #0d1b30;
+  --score-glow: rgb(140 200 255 / 0.45);
+  --score-foil: repeating-conic-gradient(
+    from 20deg at var(--score-mx) var(--score-my),
+    #ffffff 0deg 6deg,
+    #9fd6ff 6deg 13deg,
+    #ffc8f0 13deg 19deg,
+    #c6ffe6 19deg 26deg,
+    #fff6b8 26deg 31deg,
+    #b4a8ff 31deg 38deg
+  );
+  --score-foil-size: 100% 100%;
+  --score-foil-blend: overlay;
+  --score-foil-strength: 0.7;
+  --score-glitter: 1;
+}
+.return-score[data-finish='plasma'] {
+  --score-face: linear-gradient(180deg, #ffffff 0%, #b8f6ff 40%, #2ce0ff 60%, #0a8fff 100%);
+  --score-depth-color: transparent;
+  --score-depth-shadow: 0 0 6px #2ce0ff, 0 0 18px rgb(44 224 255 / 0.7), 0 0 40px rgb(10 143 255 / 0.5);
+  --score-foil: repeating-linear-gradient(100deg, transparent 0 8%, rgb(255 255 255 / 0.95) 9%, transparent 10% 18%);
+  --score-foil-blend: screen;
+  --score-foil-strength: 0.9;
+}
+.return-score[data-finish='prism'] {
+  --score-face: linear-gradient(180deg, #ffffff, #e9e9f2);
+  --score-edge: #22223a;
+  --score-edge-dark: #10101e;
+  --score-glow: rgb(200 160 255 / 0.35);
+  --score-foil: repeating-conic-gradient(
+    from 0deg at var(--score-mx) var(--score-my),
+    #ff4f8b 0deg 20deg,
+    #ffb347 20deg 40deg,
+    #fff35c 40deg 60deg,
+    #3dff8f 60deg 80deg,
+    #2fd2ff 80deg 100deg,
+    #8a5bff 100deg 120deg
+  );
+  --score-foil-size: 100% 100%;
+  --score-foil-blend: color;
+  --score-foil-strength: 1;
+}
+.return-score[data-finish='crystal'] {
+  --score-face: linear-gradient(180deg, #ffffff 0%, #e6f7ff 36%, #8fd3f5 50%, #2f7fb3 57%, #bfeaff 84%, #ffffff 100%);
+  --score-edge: #133a55;
+  --score-edge-dark: #081d2c;
+  --score-glow: rgb(160 220 255 / 0.45);
+  --score-foil: repeating-conic-gradient(
+    from 0deg at var(--score-mx) var(--score-my),
+    #ff4f8b 0deg 15deg,
+    #ffb347 15deg 30deg,
+    #fff35c 30deg 45deg,
+    #3dff8f 45deg 60deg,
+    #2fd2ff 60deg 75deg,
+    #8a5bff 75deg 90deg
+  );
+  --score-foil-size: 100% 100%;
+  --score-foil-blend: color;
+  --score-foil-strength: 0.5;
+  --score-glitter: 0.8;
+}
+.return-score[data-finish='molten-gold'] .return-score-stack {
+  animation: score-flow 5s linear both;
+}
+.return-score[data-finish='molten-gold'][data-active] .return-score-stack {
+  animation-iteration-count: infinite;
+}

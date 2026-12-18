@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+@import '@onlyroi/tokens/theme.css';
+@import '@onlyroi/tokens/scrollbars.css';
+@import '@onlyroi/tokens/motion.css';
+/* Fonts ship inside the extension: its pages may not load anything from another origin. */
+@import '@fontsource-variable/outfit';
+@import '@fontsource-variable/archivo/wdth-italic.css';
+@import '@fontsource/black-ops-one/latin-400.css';
+@import '@onlyroi/dashboard/return-score.css';
+@import '@onlyroi/dashboard/avatar-frame.css';
+@import '@onlyroi/dashboard/method-marks.css';
+
+@source '../../../../packages/ui/src';
+@source '../../../../packages/dashboard/src';
+
+@theme inline {
+  --font-sans: 'Outfit Variable', system-ui, sans-serif;
+  --font-logo: 'Archivo Variable', sans-serif;
+  --font-score: 'Black Ops One', 'Archivo Variable', sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--roi-ground);
+  color: var(--roi-ink);
+  font-family: var(--font-sans);
+  letter-spacing: -0.02em;
+}
+
+/* Draws an SVG stroke from nothing; the element needs pathLength="1". */
+@utility draw-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-stroke 400ms ease-out forwards;
+  @media (prefers-reduced-motion: reduce) {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+}
+
+@keyframes draw-stroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@utility fade-out {
+  animation: fade-out 400ms ease-in forwards;
+}
+
+@utility fade-in {
+  animation: fade-out 300ms ease-out reverse backwards;
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* A slow drift out and back; each element sets its own distance and pace through the --drift-* variables. */
+@utility drift {
+  animation: drift var(--drift-time, 20s) ease-in-out infinite alternate;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translate(var(--drift-x, 0), var(--drift-y, 0)) scale(var(--drift-scale, 1));
+  }
+}
+
+@utility rise {
+  animation: rise 320ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

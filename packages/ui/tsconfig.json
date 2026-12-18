@@ -1,0 +1,4 @@
+{
+  "extends": "@onlyroi/config/tsconfig/react-library.json",
+  "include": ["src"]
+}

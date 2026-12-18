@@ -1,0 +1,11 @@
+pnpm-lock.yaml
+**/.next
+**/.turbo
+**/node_modules
+**/next-env.d.ts
+**/.output
+**/.wxt
+**/test-results
+**/playwright-report
+apps/extension/safari
+**/dist
