@@ -287,9 +287,11 @@ export const COPY = {
     },
     netPer30Days: 'Net result per 30 days',
     count: (count: number) => `(${count})`,
+    share: (percent: string) => `(${percent})`,
+    multiple: (value: string) => `(${value}x)`,
     tips: {
       net: 'Payouts you have received minus the challenge fees you have paid.',
-      roi: 'Net result divided by challenge fees. At 100% you have got back twice what you spent.',
+      roi: 'Net result divided by challenge fees. At 100% you have got back twice what you spent, which is 2x: payouts divided by fees.',
       payouts:
         'Your share of every approved payout, with how many there were. Payouts still processing or rejected are not counted.',
       fees: 'What you paid for every challenge, with how many you bought. A fee you corrected yourself is used in place of the firm’s.',

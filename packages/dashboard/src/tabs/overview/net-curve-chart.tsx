@@ -38,8 +38,7 @@ export function NetCurveChart({ points, firms, until, children }: NetCurveChartP
   const [hover, setHover] = useState<CurveHover | null>(null);
   const [chosen, setChosen] = useState<ChartView>('net');
   const splits = useMemo(() => firmSplits(firms), [firms]);
-  // One firm's split is the headline again, so the choice only appears from two firms up.
-  const choosing = splits.length > 1;
+  const choosing = splits.length > 0;
   const view = choosing ? chosen : 'net';
   const series = useMemo(() => sampleSeries(dailySeries(points, until)), [points, until]);
   const widths = useMemo(() => headlineWidths(series), [series]);
