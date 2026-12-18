@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/price-free-07e88a?style=flat-square&labelColor=0b0f0d" alt="Free" />
   <img src="https://img.shields.io/badge/account-none-07e88a?style=flat-square&labelColor=0b0f0d" alt="No account" />
   <img src="https://img.shields.io/badge/your%20data-stays%20in%20your%20browser-07e88a?style=flat-square&labelColor=0b0f0d" alt="Your data stays in your browser" />
-  <img src="https://img.shields.io/badge/version-0.2.1-07e88a?style=flat-square&labelColor=0b0f0d" alt="Version 0.2.1" />
+  <img src="https://img.shields.io/badge/version-0.2.2-07e88a?style=flat-square&labelColor=0b0f0d" alt="Version 0.2.2" />
 </p>
 
 <p align="center">
